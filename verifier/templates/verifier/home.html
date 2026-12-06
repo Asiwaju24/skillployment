@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% load static core_extras %}{% block title %}Verify codes{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'verifier/verifier.css' %}">
+{% include '_head.html' with title='Verify payment codes' lead='Staff only. Check a student’s code before admitting them.' %}
+<section class="sec"><div class="w">
+ <div class="vst"><div><b>{{ stats.waiting }}</b><span>Paid, not yet verified</span></div><div><b>{{ stats.verified }}</b><span>Verified</span></div><div><b>{{ stats.paid }}</b><span>Paid in total</span></div><div><b>{{ stats.pending }}</b><span>Awaiting payment</span></div></div>
+ <div class="vbar"><form method="get"><input type="search" name="q" value="{{ q }}" placeholder="Enter a code (SK-...), name, phone or email" aria-label="Code, name, phone or email" autofocus><button class="btn">Check</button></form>
+  <form method="post" action="{% url 'verify_sync' %}">{% csrf_token %}<button class="btn ol" title="Ask Paystack about every payment still marked pending">Sync pending payments</button></form></div>
+ <h2 style="font-size:1.4rem">{% if searched %}Results for “{{ q }}”{% else %}Recent enrolments{% endif %}</h2>
+ <div class="tw"><table><thead><tr><th>Code</th><th>Name</th><th>Course</th><th>Paid now</th><th>Status</th><th></th></tr></thead><tbody>
+ {% for e in items %}<tr><td><b>{{ e.reference }}</b></td><td>{{ e.name }}</td><td>{{ e.course_name }}</td><td>{{ e.amount_due|naira }}</td><td><span class="vs {{ e.status }}">{{ e.get_status_display }}</span>{% if e.is_verified %} <span class="vs done">Verified</span>{% endif %}</td><td><a class="btn sm ol" href="{% url 'verify_detail' e.reference %}">Open</a></td></tr>
+ {% empty %}<tr><td colspan="6">{% if searched %}No enrolment matches that.{% else %}No enrolments yet.{% endif %}</td></tr>{% endfor %}
+ </tbody></table></div>
+</div></section>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Contact{% endblock %}
+{% block content %}{% include '_head.html' with title='Contact us' lead='Visit the centre, call us or send a message. We reply within one working day.' %}
+<section class="sec"><div class="w two"><div><h2 style="font-size:1.6rem">Send a message</h2>
+ <form class="fm" method="post" novalidate>{% csrf_token %}{% for f in form %}{% include '_field.html' %}{% endfor %}<button class="btn" style="justify-self:start">Send message</button></form>
+ <div class="card" style="margin-top:2rem"><p style="margin:0"><b>Address:</b> {{ SITE.address }}<br><b>Phone:</b> {{ SITE.phone }}<br><b>Email:</b> {{ SITE.email }}<br><b>Hours:</b> {{ SITE.hours }}</p></div></div>
+ <div id="faq"><h2 style="font-size:1.6rem">Common questions</h2>{% for f in faqs %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}</div></div></section>{% endblock %}

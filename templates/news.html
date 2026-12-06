@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}News and events{% endblock %}
+{% block content %}{% include '_head.html' with title='News and events' lead='Updates, tips and stories from the Skillployment community.' %}
+<section class="sec"><div class="w grid">{% for n in news %}{% include '_news.html' %}{% endfor %}</div></section>{% endblock %}

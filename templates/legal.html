@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% block content %}{% include '_head.html' with title=title lead='Last updated 3 December 2026.' %}
+<section class="sec"><div class="w lg2">{% for h, t in sections %}<h2>{{ h }}</h2><p class="mu">{{ t }}</p>{% endfor %}</div></section>{% endblock %}

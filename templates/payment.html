@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% load core_extras %}{% block title %}Payment status{% endblock %}
+{% block content %}{% include '_head.html' with title='Payment status' lead='The result of your Paystack payment.' %}
+<section class="sec"><div class="w" style="max-width:680px"><div class="card">
+{% if not e %}<h2 style="font-size:1.4rem">No payment found</h2><p class="mu">Start from the enrolment page.</p><a class="btn" href="{% url 'enrol' %}">Go to enrolment</a>
+{% elif e.status == 'paid' %}<div class="ok"><div class="gl">✓</div><h2 style="font-size:1.5rem">Payment received, {{ e.name|truncatewords:1 }}.</h2><p style="margin-inline:auto" class="mu">We received {{ e.amount_due|naira }} for {{ e.course_name }}{% if e.intake %} (starting {{ e.intake.starts_on|date:"j F Y" }}){% endif %}.{% if e.balance %} The balance of {{ e.balance|naira }} is due at the midpoint of the course.{% endif %} Your reference number is</p><div class="ref">{{ e.reference }}</div><p style="margin:1.5rem auto 0"><a class="btn ol" href="{% url 'home' %}">Back to home</a></p></div>
+{% else %}<h2 style="font-size:1.4rem">{% if e.status == 'pending' %}Payment not confirmed yet{% else %}Payment was not completed{% endif %}</h2>
+<p class="mu">{% if e.status == 'pending' %}If you were charged, wait a minute and check again.{% else %}Your payment did not go through. If you were charged, contact us with this reference: {{ e.reference }}.{% endif %}</p>
+<div style="display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" href="{% url 'payment_status' %}?reference={{ e.reference }}">Check again</a><a class="btn ol" href="{% url 'enrol' %}?course={{ e.course.slug }}">Back to enrolment</a></div>{% endif %}
+</div></div></section>{% endblock %}

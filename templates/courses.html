@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Courses{% endblock %}
+{% block content %}{% include '_head.html' with title='All courses' lead='Find the right course by topic, level or budget.' %}
+<section class="sec"><div class="w">
+ <form class="fb" method="get"><input type="search" name="q" placeholder="Search courses" aria-label="Search courses" value="{{ f.q }}">
+  <select name="cat" aria-label="Category" onchange="this.form.submit()">{% for x in cats %}<option{% if x == f.cat %} selected{% endif %}>{{ x }}</option>{% endfor %}</select>
+  <select name="level" aria-label="Level" onchange="this.form.submit()">{% for x in levels %}<option{% if x == f.level %} selected{% endif %}>{{ x }}</option>{% endfor %}</select>
+  <select name="sort" aria-label="Sort by" onchange="this.form.submit()"><option value="pop"{% if f.sort == 'pop' %} selected{% endif %}>Most popular</option><option value="lo"{% if f.sort == 'lo' %} selected{% endif %}>Lowest fee</option><option value="hi"{% if f.sort == 'hi' %} selected{% endif %}>Highest fee</option></select></form>
+ <p class="mu">{{ items|length }} course{{ items|length|pluralize }} found{% if f.q or f.cat != 'All' or f.level != 'All' %} · <a href="{% url 'courses' %}">Reset filters</a>{% endif %}</p>
+ <div class="grid">{% for c in items %}{% include '_card.html' %}{% empty %}<div class="em" style="grid-column:1/-1">No courses match your search. Try a different word or reset the filters.</div>{% endfor %}</div>
+</div></section>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}{% load static core_extras %}{% block title %}Verify code{% endblock %}
+{% block content %}<link rel="stylesheet" href="{% static 'verifier/verifier.css' %}">
+{% include '_head.html' with title='Verify payment code' lead='Staff only. Check a student’s code before admitting them.' %}
+<section class="sec"><div class="w" style="max-width:860px">
+<p><a href="{% url 'verify_home' %}">← All codes</a></p>
+{% if e %}
+<div class="card">
+ <div class="vtop"><span class="ref">{{ e.reference }}</span><span class="vs {{ e.status }}">{{ e.get_status_display }}</span>{% if verification %}<span class="vs done">Verified</span>{% endif %}</div>
+ <dl class="vd">
+  <div><dt>Name</dt><dd>{{ e.name }}</dd></div><div><dt>Phone</dt><dd>{{ e.phone }}</dd></div>
+  <div><dt>Email</dt><dd>{{ e.email }}</dd></div><div><dt>Course</dt><dd>{{ e.course_name }}</dd></div>
+  <div><dt>Class</dt><dd>{% if e.intake %}{{ e.intake.starts_on|date:"j F Y" }} ({{ e.intake.schedule }}){% else %}Not set{% endif %}</dd></div><div><dt>Class type</dt><dd>{{ e.mode }}</dd></div>
+  <div><dt>Payment plan</dt><dd>{% if e.plan == 'full' %}Paid in full{% else %}Two instalments{% endif %}</dd></div><div><dt>Total fee</dt><dd>{{ e.total|naira }}</dd></div>
+  <div><dt>{% if e.status == 'paid' %}Paid now{% else %}Due now{% endif %}</dt><dd>{{ e.amount_due|naira }}</dd></div><div><dt>Balance due later</dt><dd>{{ e.balance|naira }}</dd></div>
+  <div><dt>Paid at</dt><dd>{% if e.paid_at %}{{ e.paid_at|date:"j M Y, g:i a" }}{% else %}Not paid{% endif %}</dd></div><div><dt>Started</dt><dd>{{ e.created|date:"j M Y, g:i a" }}</dd></div>
+ </dl>
+ {% if verification %}<div class="sum"><div><span>Verified by</span><b>{{ verification.verified_by|default:"(deleted user)" }}</b></div><div><span>When</span><b>{{ verification.verified_at|date:"j M Y, g:i a" }}</b></div>{% if verification.note %}<div><span>Note</span><b>{{ verification.note }}</b></div>{% endif %}</div>
+ {% elif e.status == 'paid' %}<form method="post" action="{% url 'verify_mark' e.reference %}" class="vact">{% csrf_token %}<label style="flex:1">Note (optional)<input name="note" maxlength="200" placeholder="e.g. ID checked at the front desk"></label><button class="btn">Mark code as verified</button></form>
+ {% else %}<div class="alert">This code is not paid yet, so it cannot be verified. If the student says they paid, re-check with Paystack.</div>{% endif %}
+ <form method="post" action="{% url 'verify_recheck' e.reference %}" style="margin-top:1rem">{% csrf_token %}<button class="btn ol sm">Re-check with Paystack</button></form>
+</div>
+{% else %}
+<div class="card"><div class="vtop"><span class="vs none">Not in our records</span><span class="ref">{{ code }}</span></div>
+ {% if tx_error %}<div class="alert">{{ tx_error }}</div>
+ {% else %}<p>This code is not in our database, but Paystack has a payment with it:</p>
+  <dl class="vd"><div><dt>Paystack status</dt><dd>{{ tx.status }}</dd></div><div><dt>Amount</dt><dd>{{ amount|naira }}</dd></div><div><dt>Customer email</dt><dd>{{ tx.customer.email }}</dd></div><div><dt>Paid at</dt><dd>{{ tx.paid_at|default:"-" }}</dd></div></dl>
+  {% if can_recover %}<form method="post" action="{% url 'verify_recover' code %}">{% csrf_token %}<button class="btn">Recover this enrolment</button></form>
+  {% else %}<div class="alert">{{ why }}</div>{% endif %}
+ {% endif %}
+</div>
+{% endif %}
+</div></section>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Enrol online{% endblock %}
+{% block content %}{% include '_head.html' with title='Enrol online' lead='Fill in your details, then pay securely with Paystack to confirm your seat.' %}
+<section class="sec"><div class="w" style="max-width:680px"><div class="card">
+ <form class="fm" method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert" role="alert">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% for f in form %}{% include '_field.html' %}{% endfor %}
+  <div class="sum" id="pv" aria-live="polite"><div><span>Total fee</span><b id="pt">Choose a course</b></div><div><span>Pay now</span><b id="pn">-</b></div></div>
+  <button class="btn" style="justify-content:center">Pay with Paystack</button>
+  <p class="mu" style="font-size:.9rem;margin:0">You will be taken to Paystack’s secure page. We never see or store your card details.</p></form></div></div>{{ fee_data|json_script:"fee-data" }}{{ intake_data|json_script:"intake-data" }}</section>{% endblock %}

@@ -1,0 +1,1 @@
+{% load core_extras %}<a class="card cc" href="{% url 'course_detail' c.slug %}"><div class="gl">{{ c.glyph }}</div><div class="tg"><span>{{ c.category.name }}</span><span>{{ c.duration }}</span></div><h3>{{ c.name }}</h3><p>{{ c.summary }}</p><div class="ft"><b>{{ c.fee|naira }}</b><span>{{ c.level }}</span></div></a>
