@@ -1,0 +1,5 @@
+{% extends 'manage/base.html' %}{% block title %}{{ title }}{% endblock %}{% block page_heading %}Delete record{% endblock %}{% block content %}
+<div class="confirm-card panel"><div class="confirm-icon">!</div><p class="eyebrow">CONFIRM ACTION</p><h1>{{ title }}</h1><p>You are about to permanently delete <b>{{ object }}</b>.</p>
+{% if blocked %}<div class="notice danger-notice"><b>Deletion blocked</b><p>This record is connected to student enrolment/payment history. Keep it for record integrity and unpublish or deactivate it instead.</p></div>{% else %}<p class="muted">This action cannot be undone. Related data may also be affected according to the model relationships.</p>{% endif %}
+<form method="post">{% csrf_token %}<div class="form-actions"><a class="btn-secondary" href="{{ cancel_url }}">Go back</a>{% if not blocked %}<button class="btn-danger" type="submit">Delete permanently</button>{% endif %}</div></form></div>
+{% endblock %}
