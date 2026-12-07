@@ -1,0 +1,5 @@
+{% extends 'manage/base.html' %}{% block title %}Contact enquiries{% endblock %}{% block page_heading %}Contact enquiries{% endblock %}{% block content %}
+<div class="page-intro"><p class="eyebrow">CUSTOMER MESSAGES</p><h1>Contact enquiries</h1><p class="muted">Messages submitted through the public website contact form.</p></div>
+<form class="search-bar" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search name, email or message"><button class="btn-secondary">Search</button></form>
+<div class="panel">{% for item in items %}<article class="message-card"><div class="message-meta"><b>{{ item.name }}</b><span>{{ item.created|date:"j M Y · H:i" }}</span></div><a href="mailto:{{ item.email }}">{{ item.email }}</a><p>{{ item.message|linebreaksbr }}</p></article>{% empty %}<p class="empty-cell">No contact enquiries found.</p>{% endfor %}</div>
+{% endblock %}
