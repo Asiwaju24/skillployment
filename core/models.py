@@ -1,6 +1,7 @@
 import secrets
 from datetime import date
 
+from django.conf import settings
 from django.db import models
 
 
@@ -243,7 +244,7 @@ class AdminAuditLog(models.Model):
         DELETE = 'delete', 'Deleted'
         ACCESS = 'access', 'Access'
 
-    actor = models.ForeignKey('auth.User', null=True, blank=True, on_delete=models.SET_NULL, related_name='skillployment_admin_actions')
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name='skillployment_admin_actions')
     action = models.CharField(max_length=10, choices=Action.choices)
     section = models.CharField(max_length=60)
     object_label = models.CharField(max_length=180, blank=True)
