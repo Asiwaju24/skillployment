@@ -142,7 +142,7 @@ def resource_list(request, slug):
             condition |= Q(**{f'{field}__icontains': q})
         qs = qs.filter(condition)
     items = qs.order_by('-pk')[:150]
-    rows = [{'object': obj, 'cells': [getattr(obj, col) for col in config['columns']]} for obj in items]
+    rows = [{'object': obj, 'cells': [('Yes' if getattr(obj, col) is True else 'No' if getattr(obj, col) is False else getattr(obj, col)) for col in config['columns']]} for obj in items]
     return render(request, 'manage/resource_list.html', {
         'slug': slug, 'title': config['title'], 'rows': rows, 'q': q,
         'columns': config['columns'],
