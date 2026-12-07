@@ -7,7 +7,8 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import Group
 from django.contrib.auth.views import LoginView
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count, Q, Sum
+from django.db.models import Q, Sum
+from django.db.models.deletion import ProtectedError
 from django.forms import modelform_factory
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
@@ -36,7 +37,7 @@ def superuser_required(view):
 class SuperadminLoginView(LoginView):
     template_name = 'manage/login.html'
     authentication_form = AuthenticationForm
-    redirect_authenticated_user = True
+    redirect_authenticated_user = False
 
     def get_success_url(self):
         if self.request.user.is_superuser:
