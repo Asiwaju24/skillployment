@@ -184,3 +184,75 @@ class ContactMessage(models.Model):
 class Subscriber(models.Model):
     email = models.EmailField(unique=True)
     created = models.DateTimeField(auto_now_add=True)
+
+class SiteProfile(models.Model):
+    """Editable public company and homepage settings; a single row is used site-wide."""
+    name = models.CharField(max_length=160, default='Skillployment Edtech Consult Ltd')
+    short_name = models.CharField(max_length=80, default='Skillployment')
+    tagline = models.CharField(max_length=220, blank=True, default='Empowering People · Transforming Learning · Building Futures')
+    phone = models.CharField(max_length=40, blank=True, default='+2347066660291')
+    email = models.EmailField(blank=True, default='skillployment1@gmail.com')
+    address = models.CharField(max_length=255, blank=True, default='Office Room 9, Commissioner Lodge Road, G.R.A., Ilorin, Kwara State, Nigeria')
+    whatsapp = models.CharField(max_length=30, blank=True, default='2347066660291')
+    linkedin = models.URLField(blank=True, default='https://linkedin.com/in/nuhu-kehinde-muritala-4937166b')
+    hero_eyebrow = models.CharField(max_length=120, blank=True, default='SKILLPLOYMENT EDTECH CONSULT LTD')
+    hero_title = models.CharField(max_length=240, blank=True, default='Empowering People. Transforming Learning. Building Futures.')
+    hero_description = models.TextField(blank=True, default='We connect skills, technology and employment through research-informed training and educational technology solutions designed for people and institutions.')
+    hero_proof = models.CharField(max_length=200, blank=True, default='Incorporated in Nigeria · Based in Ilorin, Kwara State')
+    hero_image_url = models.URLField(blank=True, help_text='Optional externally hosted image URL. Use durable object storage for production media.')
+    hero_image_alt = models.CharField(max_length=180, blank=True, default='Skillployment — learning, digital skills and technology')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'site profile'
+        verbose_name_plural = 'site profile'
+
+    def __str__(self):
+        return self.name
+
+    @classmethod
+    def get_solo(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+
+class MediaAsset(models.Model):
+    """A managed reference to a durable, externally hosted image or document."""
+    name = models.CharField(max_length=120)
+    url = models.URLField()
+    alt_text = models.CharField(max_length=180, blank=True)
+    notes = models.CharField(max_length=240, blank=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.name
+
+
+class AdminAuditLog(models.Model):
+    class Action(models.TextChoices):
+        CREATE = 'create', 'Created'
+        UPDATE = 'update', 'Updated'
+        DELETE = 'delete', 'Deleted'
+        ACCESS = 'access', 'Access'
+
+    actor = models.ForeignKey('auth.User', null=True, blank=True, on_delete=models.SET_NULL, related_name='skillployment_admin_actions')
+    action = models.CharField(max_length=10, choices=Action.choices)
+    section = models.CharField(max_length=60)
+    object_label = models.CharField(max_length=180, blank=True)
+    detail = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.get_action_display()} · {self.section} · {self.object_label}'
+
