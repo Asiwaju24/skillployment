@@ -1,12 +1,13 @@
 
 """
 Django settings for Skillployment.
-Production configuration for PythonAnywhere.
+Production configuration for Render + Neon PostgreSQL.
 """
 
 import os
 from pathlib import Path
 
+import dj_database_url
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 
@@ -17,7 +18,8 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load environment variables from the project root
+# Load local environment variables during development.
+# Render environment variables are also read automatically.
 load_dotenv(BASE_DIR / ".env")
 
 
@@ -32,7 +34,9 @@ if not SECRET_KEY:
         "SECRET_KEY must be configured in the environment."
     )
 
-DEBUG = os.environ.get("DEBUG", "False").strip().lower() == "true"
+DEBUG = os.environ.get(
+    "DEBUG", "False"
+).strip().lower() == "true"
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -51,11 +55,18 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
-# PythonAnywhere terminates HTTPS at its proxy.
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Render terminates HTTPS at its proxy.
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https"
+)
 
-# Force HTTPS outside local development.
-SECURE_SSL_REDIRECT = not DEBUG
+# HTTPS configuration.
+SECURE_SSL_REDIRECT = (
+    os.environ.get(
+        "SECURE_SSL_REDIRECT", "True"
+    ).lower() == "true"
+) and not DEBUG
 
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
@@ -72,7 +83,10 @@ SECURE_REFERRER_POLICY = "same-origin"
 X_FRAME_OPTIONS = "DENY"
 
 # Enable HSTS only after confirming HTTPS works correctly.
-SECURE_HSTS_SECONDS = 0
+SECURE_HSTS_SECONDS = int(
+    os.environ.get("SECURE_HSTS_SECONDS", "0")
+)
+
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
 
@@ -101,6 +115,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+
+    # Serve compressed static files in production.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -149,13 +167,23 @@ TEMPLATES = [
 
 # ============================================================
 # DATABASE CONFIGURATION
+# NEON POSTGRESQL
 # ============================================================
 
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+
+if not DATABASE_URL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL must be configured in the environment."
+    )
+
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True,
+    )
 }
 
 
@@ -174,6 +202,12 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": (
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
+        ),
+    },
+    {
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
         ),
     },
     {
@@ -206,6 +240,7 @@ USE_TZ = True
 
 # ============================================================
 # STATIC FILE CONFIGURATION
+# WHITENOISE
 # ============================================================
 
 STATIC_URL = "/static/"
@@ -215,6 +250,20 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+STORAGES = {
+    "default": {
+        "BACKEND": (
+            "django.core.files.storage.FileSystemStorage"
+        ),
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "whitenoise.storage."
+            "CompressedManifestStaticFilesStorage"
+        ),
+    },
+}
 
 
 # ============================================================
@@ -230,8 +279,8 @@ MEDIA_ROOT = BASE_DIR / "media"
 # EMAIL CONFIGURATION
 # ============================================================
 
-# Console backend is suitable for initial deployment testing.
-# Configure SMTP separately before enabling real email delivery.
+# Supports console email by default and SMTP when configured.
+# Do not define MAILERS alongside these legacy EMAIL_* settings.
 
 EMAIL_BACKEND = os.environ.get(
     "EMAIL_BACKEND",
@@ -243,24 +292,27 @@ DEFAULT_FROM_EMAIL = os.environ.get(
     "Skillployment <noreply@example.com>"
 )
 
-EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
-
-EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
-
-EMAIL_USE_TLS = (
-    os.environ.get("EMAIL_USE_TLS", "True").lower() == "true"
+EMAIL_HOST = os.environ.get(
+    "EMAIL_HOST", ""
 )
 
-EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_PORT = int(
+    os.environ.get("EMAIL_PORT", "587")
+)
 
-EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = (
+    os.environ.get(
+        "EMAIL_USE_TLS", "True"
+    ).lower() == "true"
+)
 
-# Preserve the existing project-specific MAILERS configuration.
-MAILERS = {
-    "default": {
-        "BACKEND": EMAIL_BACKEND,
-    },
-}
+EMAIL_HOST_USER = os.environ.get(
+    "EMAIL_HOST_USER", ""
+)
+
+EMAIL_HOST_PASSWORD = os.environ.get(
+    "EMAIL_HOST_PASSWORD", ""
+)
 
 
 # ============================================================
