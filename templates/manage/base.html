@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808"><title>{% block title %}Dashboard{% endblock %} · Skillployment</title>
+<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/superadmin.css' %}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+<aside class="admin-sidebar">
+ <a class="admin-brand" href="{% url 'manage_dashboard' %}"><img src="{% static 'images/skillployment-mark.png' %}" alt=""><span>Skillployment<small>SUPERADMIN</small></span></a>
+ <div class="side-label">WORKSPACE</div>
+ <nav class="side-nav">
+  <a href="{% url 'manage_dashboard' %}">▦ <span>Overview</span></a>
+  <a href="{% url 'manage_resource_list' 'courses' %}">▤ <span>Courses</span></a>
+  <a href="{% url 'manage_resource_list' 'categories' %}">◈ <span>Categories</span></a>
+  <a href="{% url 'manage_resource_list' 'modules' %}">▧ <span>Course modules</span></a>
+  <a href="{% url 'manage_resource_list' 'instructors' %}">♙ <span>Instructors</span></a>
+  <a href="{% url 'manage_resource_list' 'intakes' %}">◷ <span>Class intakes</span></a>
+  <a href="{% url 'manage_students' %}">♧ <span>Students</span></a>
+  <a href="{% url 'manage_enrolments' %}">☷ <span>Enrolments</span></a>
+  <a href="{% url 'manage_payments' %}">₦ <span>Payments</span></a>
+  <div class="side-label">WEBSITE</div>
+  <a href="{% url 'manage_content' %}">▣ <span>Content centre</span></a>
+  <a href="{% url 'manage_resource_list' 'news' %}">▤ <span>News & updates</span></a>
+  <a href="{% url 'manage_resource_list' 'faqs' %}">? <span>FAQs</span></a>
+  <a href="{% url 'manage_resource_list' 'testimonials' %}">☆ <span>Testimonials</span></a>
+  <a href="{% url 'manage_resource_list' 'media' %}">▧ <span>Media library</span></a>
+  <a href="{% url 'manage_site_settings' %}">⚙ <span>Company & site settings</span></a>
+  <div class="side-label">CONTROL</div>
+  <a href="{% url 'manage_staff' %}">♙ <span>Administrators</span></a>
+  <a href="{% url 'manage_audit' %}">◴ <span>Activity log</span></a>
+ </nav>
+ <div class="sidebar-bottom"><a href="{% url 'home' %}" target="_blank" rel="noopener">↗ View public website</a>
+ <form method="post" action="{% url 'manage_logout' %}">{% csrf_token %}<button type="submit">⇥ Sign out</button></form></div>
+</aside>
+<main class="admin-main">
+ <header class="admin-top"><div><span class="top-kicker">SKILLPLOYMENT EDTECH CONSULT LTD</span><strong>{% block page_heading %}Administration{% endblock %}</strong></div><div class="admin-user"><span>{{ request.user.get_full_name|default:request.user.username }}</span><b>{{ request.user.username|slice:":1"|upper }}</b></div></header>
+ {% if messages %}<div class="flash-stack">{% for message in messages %}<div class="flash {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+ <section class="admin-content">{% block content %}{% endblock %}</section>
+ <footer class="admin-footer">Skillployment · Secure administration · <a href="{% url 'home' %}" target="_blank" rel="noopener">Open website</a></footer>
+</main></div></body></html>
