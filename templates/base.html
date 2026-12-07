@@ -19,7 +19,7 @@
 <a class="sk" href="#main">Skip to main content</a>
 <div class="ub"><div class="w"><span><a href="tel:{{ SITE.phone|cut:' ' }}">{{ SITE.phone }}</a> &nbsp;|&nbsp; <a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></span><span class="hr">Ilorin, Kwara State, Nigeria</span></div></div>
 <header><div class="w nv">
- <a class="lg brand-lockup" href="{% url 'home' %}" aria-label="{{ SITE.name }} home"><img class="brand-logo" src="{% static 'images/skillployment-mark.png' %}" alt=""><span>{{ SITE.short }}</span></a>
+ <a class="lg brand-lockup" href="{% url 'home' %}" aria-label="{{ SITE.name }} home"><img class="brand-logo" src="{% static 'images/skillployment-mark.png' %}" alt=""></a>
  <nav aria-label="Main"><ul id="menu">
   {% for url, label in NAV %}<li><a href="{% url url %}"{% if url == ACTIVE %} class="on" aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
   <li><a class="btn sm" href="{% url 'contact' %}">Work with us</a></li></ul></nav>
