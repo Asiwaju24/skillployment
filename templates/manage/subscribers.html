@@ -1,0 +1,5 @@
+{% extends 'manage/base.html' %}{% block title %}Newsletter subscribers{% endblock %}{% block page_heading %}Newsletter subscribers{% endblock %}{% block content %}
+<div class="page-intro"><p class="eyebrow">AUDIENCE</p><h1>Newsletter subscribers</h1><p class="muted">Email addresses collected from the public website subscription form.</p></div>
+<form class="search-bar" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search email addresses"><button class="btn-secondary">Search</button></form>
+<div class="panel"><div class="table-wrap"><table><thead><tr><th>Email address</th><th>Subscribed</th></tr></thead><tbody>{% for item in items %}<tr><td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td><td>{{ item.created|date:"j M Y, H:i" }}</td></tr>{% empty %}<tr><td colspan="2" class="empty-cell">No subscribers found.</td></tr>{% endfor %}</tbody></table></div><div class="table-foot">Showing up to 300 subscribers.</div></div>
+{% endblock %}
