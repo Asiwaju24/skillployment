@@ -4,7 +4,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import AdminAuditLog, Category, Course, Enrolment, SiteProfile
+from .models import AdminAuditLog, Category, Course, Enrolment, NewsPost, SiteProfile, Testimonial
 
 User = get_user_model()
 
@@ -118,3 +118,48 @@ class SuperadminDashboardTests(TestCase):
             'is_active': 'on',
         })
         self.assertRedirects(response, reverse('manage_resource_list', args=['media']))
+
+
+class PublicContentPresentationTests(TestCase):
+    def test_news_listing_shows_excerpt_and_links_to_full_article(self):
+        post = NewsPost.objects.create(
+            title='A Skillployment announcement',
+            tag='Announcement',
+            text='Complete article content. ' * 30,
+            is_published=True,
+        )
+        response = self.client.get(reverse('news'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse('news_detail', args=[post.pk]))
+        self.assertContains(response, 'Read full update')
+        self.assertNotContains(response, 'Complete article content. Complete article content.')
+
+    def test_news_detail_displays_complete_published_article(self):
+        post = NewsPost.objects.create(
+            title='A Skillployment announcement',
+            tag='Announcement',
+            text='This is the complete article body with all the important information.',
+            is_published=True,
+        )
+        response = self.client.get(reverse('news_detail', args=[post.pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, post.title)
+        self.assertContains(response, post.text)
+
+    def test_unpublished_news_detail_returns_404(self):
+        post = NewsPost.objects.create(
+            title='Draft update', tag='Draft', text='Not public.', is_published=False,
+        )
+        self.assertEqual(self.client.get(reverse('news_detail', args=[post.pk])).status_code, 404)
+
+    def test_homepage_includes_career_guidance_and_testimonials(self):
+        Testimonial.objects.create(
+            quote='The training helped me plan my next steps.',
+            author='A Skillployment learner',
+            is_published=True,
+        )
+        response = self.client.get(reverse('home'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Career Guidance')
+        self.assertContains(response, 'Stories from our learning community.')
+        self.assertContains(response, 'The training helped me plan my next steps.')

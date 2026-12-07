@@ -77,6 +77,11 @@ def news(request):
     return render(request, 'news.html', {'news': NewsPost.objects.filter(is_published=True)})
 
 
+def news_detail(request, pk):
+    post = get_object_or_404(NewsPost, pk=pk, is_published=True)
+    return render(request, 'news_detail.html', {'post': post})
+
+
 def legal(title, sections):
     def view(request):
         return render(request, 'legal.html', {'title': title, 'sections': sections})

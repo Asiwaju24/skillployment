@@ -26,15 +26,43 @@
     const f = t => { s = s || t; const p = Math.min((t - s) / 1200, 1); el.textContent = Math.round(n * p).toLocaleString(); if (p < 1) requestAnimationFrame(f) };
     requestAnimationFrame(f);
   });
-  const qd = $('#quotes-data');
-  if (qd) {
-    const Q = JSON.parse(qd.textContent); let k = 0;
-    const show = () => {
-      $('#qt').textContent = '“' + Q[k][0] + '”'; $('#qc').textContent = Q[k][1];
-      $('#qd').innerHTML = Q.map((_, i) => `<button aria-label="Show story ${i + 1}" ${i === k ? 'aria-current="true"' : ''}></button>`).join('');
-      $$('#qd button').forEach((b, i) => b.onclick = () => { k = i; show() });
-    };
-    show(); setInterval(() => { k = (k + 1) % Q.length; show() }, 6000);
+  const dataNode = $('#quotes-json-data');
+  if (dataNode) {
+    const Q = JSON.parse(dataNode.textContent);
+    let k = 0, timer;
+    if (Q.length) {
+      const show = () => {
+        $('#qt').textContent = '“' + Q[k][0] + '”';
+        $('#qc').textContent = Q[k][1];
+        $('#qd').innerHTML = Q.map((_, i) => `<button type="button" aria-label="Show testimonial ${i + 1}" ${i === k ? 'aria-current="true"' : ''}></button>`).join('');
+        $$('#qd button').forEach((b, i) => b.onclick = () => { k = i; show(); restart() });
+      };
+      const move = step => { k = (k + step + Q.length) % Q.length; show() };
+      const restart = () => { clearInterval(timer); if (!rm && Q.length > 1) timer = setInterval(() => move(1), 6500) };
+      $('#quote-prev').onclick = () => { move(-1); restart() };
+      $('#quote-next').onclick = () => { move(1); restart() };
+      show(); restart();
+      const slider = $('#testimonial-slider');
+      slider.addEventListener('mouseenter', () => clearInterval(timer));
+      slider.addEventListener('mouseleave', restart);
+      slider.addEventListener('focusin', () => clearInterval(timer));
+      slider.addEventListener('focusout', restart);
+    }
+  }
+
+  // Lightweight reveal effects; no third-party animation library or scroll polling.
+  if (!rm && 'IntersectionObserver' in window) {
+    const revealItems = $$('.service-card, .purpose-list article, .value-grid article, .news-card, .testimonial-slider');
+    revealItems.forEach(el => el.classList.add('reveal-ready'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(el => observer.observe(el));
   }
 
   // price maths: same rule as the server (integer, rounded half up). The server is what actually charges.
