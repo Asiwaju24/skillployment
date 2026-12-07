@@ -1,6 +1,7 @@
-{% extends 'base.html' %}{% block title %}Contact{% endblock %}
-{% block content %}{% include '_head.html' with title='Contact us' lead='Visit the centre, call us or send a message. We reply within one working day.' %}
-<section class="sec"><div class="w two"><div><h2 style="font-size:1.6rem">Send a message</h2>
- <form class="fm" method="post" novalidate>{% csrf_token %}{% for f in form %}{% include '_field.html' %}{% endfor %}<button class="btn" style="justify-self:start">Send message</button></form>
- <div class="card" style="margin-top:2rem"><p style="margin:0"><b>Address:</b> {{ SITE.address }}<br><b>Phone:</b> {{ SITE.phone }}<br><b>Email:</b> {{ SITE.email }}<br><b>Hours:</b> {{ SITE.hours }}</p></div></div>
- <div id="faq"><h2 style="font-size:1.6rem">Common questions</h2>{% for f in faqs %}<details><summary>{{ f.question }}</summary><p>{{ f.answer }}</p></details>{% endfor %}</div></div></section>{% endblock %}
+{% extends 'base.html' %}{% block title %}Contact Skillployment{% endblock %}
+{% block desc %}Contact Skillployment Edtech Consult Ltd in Ilorin, Nigeria, about training, EdTech consulting, learning resources and research support.{% endblock %}
+{% block content %}
+<section class="corp-page-hero"><div class="w"><span class="eyebrow">CONTACT</span><h1>Let’s discuss your learning and technology goals.</h1><p>Reach out about training, institutional partnerships, research support, learning resources or educational technology consulting.</p></div></section>
+<section class="sec"><div class="w contact-layout"><div class="contact-panel"><span class="eyebrow">GET IN TOUCH</span><h2>We’d be glad to hear from you.</h2><div class="contact-detail"><small>Email</small><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></div><div class="contact-detail"><small>Telephone</small><a href="tel:{{ SITE.phone|cut:' ' }}">{{ SITE.phone }}</a></div><div class="contact-detail"><small>Office</small><span>{{ SITE.address }}</span></div><div class="contact-detail"><small>LinkedIn</small><a href="{{ SITE.linkedin }}" target="_blank" rel="noopener">Dr. Nuhu Kehinde Muritala</a></div></div>
+<div class="card contact-form-card"><h2 style="font-size:1.5rem">Send an enquiry</h2><p class="mu">Complete the form and our team will get back to you.</p><form class="fm" method="post" novalidate>{% csrf_token %}{% for f in form %}{% include '_field.html' %}{% endfor %}<button class="btn" style="justify-self:start">Send enquiry</button></form></div></div></section>
+{% endblock %}
