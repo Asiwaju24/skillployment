@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}{{ post.title }}{% endblock %}
+{% block desc %}{{ post.text|truncatechars:155 }}{% endblock %}
+{% block content %}
+<section class="corp-page-hero"><div class="w"><a class="crumb" href="{% url 'news' %}">← All updates</a><div class="tg"><span>{{ post.tag }}</span><span>{{ post.published_on|date:"j M Y" }}</span></div><h1>{{ post.title }}</h1><p>News and updates from Skillployment Edtech Consult Ltd.</p></div></section>
+<section class="sec"><article class="w news-article"><div class="news-article-body">{{ post.text|linebreaks }}</div><a class="btn ol" href="{% url 'news' %}">Back to all updates</a></article></section>
+{% endblock %}
