@@ -334,13 +334,14 @@ SITE_URL = os.environ.get(
 # ============================================================
 
 SITE = {
-    "name": "Skillployment IT Training Centre",
+    "name": "Skillployment Edtech Consult Ltd",
     "short": "Skillployment",
-    "phone": "+234 800 000 0000",
-    "email": "hello@skillployment.example",
-    "address": "12 Unity Road, Ilorin, Kwara State, Nigeria",
-    "hours": "Mon to Sat, 8am to 6pm",
-    "whatsapp": "2348000000000",
+    "tagline": "Empowering People · Transforming Learning · Building Futures",
+    "phone": "+2347066660291",
+    "email": "skillployment1@gmail.com",
+    "address": "Office Room 9, Commissioner Lodge Road, G.R.A., Ilorin, Kwara State, Nigeria",
+    "whatsapp": "2347066660291",
+    "linkedin": "https://linkedin.com/in/nuhu-kehinde-muritala-4937166b",
 }
 
 
