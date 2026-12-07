@@ -28,7 +28,7 @@ class AdminUserCreateForm(UserCreationForm):
         user.is_superuser = False
         if commit:
             user.save()
-            self.save_m2m()
+            user.groups.set(self.cleaned_data['groups'])
         return user
 
 
