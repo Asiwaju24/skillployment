@@ -11,7 +11,7 @@ from django.db.models.deletion import ProtectedError
 from django.forms import modelform_factory
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from .superadmin_forms import AdminUserCreateForm, AdminUserUpdateForm, SiteProfileForm
 from .models import (
@@ -234,6 +234,7 @@ def enrolments(request):
 
 
 @superuser_required
+@require_GET
 def payments(request):
     qs = Enrolment.objects.select_related('course').all()
     q = request.GET.get('q', '').strip()
