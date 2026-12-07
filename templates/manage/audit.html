@@ -1,0 +1,4 @@
+{% extends 'manage/base.html' %}{% block title %}Activity log{% endblock %}{% block page_heading %}Activity log{% endblock %}{% block content %}
+<div class="page-intro"><p class="eyebrow">ACCOUNTABILITY</p><h1>Administrative activity</h1><p class="muted">A record of changes made through the Skillployment superadmin dashboard.</p></div>
+<div class="panel">{% for log in items %}<div class="activity-row"><span class="activity-dot {{ log.action }}"></span><div><strong>{{ log.actor|default:"Former administrator" }}</strong> {{ log.get_action_display|lower }} <b>{{ log.object_label }}</b><small>{{ log.section }} · {{ log.detail }} · {{ log.created_at|date:"j M Y, H:i" }}</small></div></div>{% empty %}<p class="empty-cell">No administrative activity has been recorded yet.</p>{% endfor %}</div>
+{% endblock %}

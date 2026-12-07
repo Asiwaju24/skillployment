@@ -1,0 +1,12 @@
+{% extends 'manage/base.html' %}{% block title %}Content centre{% endblock %}{% block page_heading %}Website content{% endblock %}{% block content %}
+<div class="page-intro"><p class="eyebrow">PUBLIC WEBSITE</p><h1>Content centre</h1><p class="muted">Update the information visitors see on the Skillployment website.</p></div>
+<div class="management-grid">
+<a class="management-card" href="{% url 'manage_site_settings' %}"><span>⚙</span><h2>Company profile & homepage</h2><p>Edit contact details, social links, hero heading, description and hero image URL.</p><b>Manage settings →</b></a>
+<a class="management-card" href="{% url 'manage_resource_list' 'news' %}"><span>▤</span><h2>News & updates</h2><p>Publish company announcements, events and updates.</p><b>Manage news →</b></a>
+<a class="management-card" href="{% url 'manage_resource_list' 'faqs' %}"><span>?</span><h2>Frequently asked questions</h2><p>Maintain the questions and answers displayed on the contact page.</p><b>Manage FAQs →</b></a>
+<a class="management-card" href="{% url 'manage_resource_list' 'testimonials' %}"><span>☆</span><h2>Testimonials</h2><p>Manage approved learner and partner feedback.</p><b>Manage testimonials →</b></a>
+<a class="management-card" href="{% url 'manage_inbox' %}"><span>✉</span><h2>Contact enquiries</h2><p>Review messages submitted through the public contact form.</p><b>Open inbox →</b></a>
+<a class="management-card" href="{% url 'manage_subscribers' %}"><span>＠</span><h2>Newsletter subscribers</h2><p>Review email addresses collected through the subscription form.</p><b>View subscribers →</b></a>
+<a class="management-card" href="{% url 'manage_resource_list' 'media' %}"><span>▧</span><h2>Media references</h2><p>Maintain durable external image and document URLs used by the site.</p><b>Manage media →</b></a>
+</div><div class="notice"><b>Media storage note</b><p>Render's local filesystem is ephemeral. This library stores durable media URLs rather than uploading files to the web-service disk. Host uploads in a persistent object-storage service, then add their URLs here.</p></div>
+{% endblock %}

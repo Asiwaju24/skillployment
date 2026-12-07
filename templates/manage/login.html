@@ -1,0 +1,6 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Superadmin login · Skillployment</title><link rel="icon" href="{% static 'images/favicon.svg' %}"><link rel="stylesheet" href="{% static 'css/superadmin.css' %}"></head>
+<body class="login-body"><main class="login-card"><img src="{% static 'images/skillployment-mark.png' %}" alt="Skillployment" class="login-logo"><p class="eyebrow">SECURE ADMINISTRATION</p><h1>Welcome back</h1><p class="muted">Sign in with your Skillployment superuser account.</p>
+<form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+{% for field in form %}<label class="field"><span>{{ field.label }}</span>{{ field }}{% if field.errors %}<small class="field-error">{{ field.errors|striptags }}</small>{% endif %}</label>{% endfor %}
+<button class="btn-primary full" type="submit">Sign in to dashboard</button></form><a class="back-link" href="{% url 'home' %}">← Back to website</a></main></body></html>

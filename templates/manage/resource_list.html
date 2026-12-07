@@ -1,0 +1,8 @@
+{% extends 'manage/base.html' %}{% block title %}{{ title }}{% endblock %}{% block page_heading %}{{ title }}{% endblock %}{% block content %}
+<div class="page-toolbar"><div><p class="eyebrow">MANAGE RECORDS</p><h1>{{ title }}</h1><p class="muted">Create, update and maintain {{ title|lower }}.</p></div><a class="btn-primary" href="{% url 'manage_resource_create' slug %}">＋ Add new</a></div>
+<form class="search-bar" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Search {{ title|lower }}…"><button class="btn-secondary">Search</button>{% if q %}<a href="{% url 'manage_resource_list' slug %}">Clear</a>{% endif %}</form>
+<div class="panel"><div class="table-wrap"><table><thead><tr>{% for col in columns %}<th>{{ col|cut:"_"|title }}</th>{% endfor %}<th>Actions</th></tr></thead><tbody>
+{% for row in rows %}<tr>{% for cell in row.cells %}<td>{{ cell|default:"—" }}</td>{% endfor %}<td class="actions"><a href="{% url 'manage_resource_edit' slug row.object.pk %}">Edit</a><a class="danger-link" href="{% url 'manage_resource_delete' slug row.object.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="10" class="empty-cell">No records found. Add your first record to get started.</td></tr>{% endfor %}
+</tbody></table></div><div class="table-foot">Showing up to 150 records. Use search to narrow the list.</div></div>
+{% endblock %}

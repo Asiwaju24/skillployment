@@ -77,3 +77,24 @@ python manage.py retire_demo_content
 ```
 
 After that, add only confirmed programme details, dates, fees and instructors through Django Admin. Do not run `seed_demo` against production; it is retained for automated tests and local development.
+
+## Superadmin dashboard
+
+A separate Skillployment-branded administration area is available at `/manage/`.
+
+1. Deploy the code and run database migrations with `python manage.py migrate` before serving requests.
+2. Sign in at `/manage/login/` using an existing Django superuser account. No new superuser is created automatically.
+3. Use **Courses**, **Categories**, **Course modules**, **Instructors** and **Class intakes** to maintain the training catalogue.
+4. Use **Students**, **Enrolments** and **Payments** to review records. Payment and enrolment status are read-only in this dashboard; Paystack webhooks and the existing verification/recheck tools remain responsible for settlement.
+5. Use **Company & site settings** to edit company contact details and homepage hero copy. News, FAQs and testimonials are managed from the content centre.
+6. Use **Administrators** to create staff accounts, assign existing Django permission groups and deactivate access. Only superusers can enter `/manage/`; create/configure groups under Django Admin.
+7. Review **Activity log** for changes performed through this dashboard.
+
+### Media on Render
+
+The dashboard's media library stores URLs to durable externally hosted assets. It does not upload files to the Render web-service filesystem because that filesystem is ephemeral. Keep the current repository-managed logo and `hero.png` as static assets, or host future uploads in persistent object storage and paste their HTTPS URL into the company settings/media library.
+
+### Database and payment safety
+
+The dashboard adds the `SiteProfile`, `MediaAsset` and `AdminAuditLog` tables. Existing enrolment and payment records are not rewritten. Courses and intakes linked to enrolment history cannot be deleted; unpublish or deactivate them instead. Enrolment/payment records are read-only in Django Admin as well as the custom dashboard.
+
