@@ -15,8 +15,8 @@ from django.views.decorators.http import require_POST
 
 from .superadmin_forms import AdminUserCreateForm, AdminUserUpdateForm, SiteProfileForm
 from .models import (
-    AdminAuditLog, Category, Course, CourseModule, Enrolment, FAQ, Instructor,
-    Intake, MediaAsset, NewsPost, SiteProfile, Testimonial,
+    AdminAuditLog, Category, ContactMessage, Course, CourseModule, Enrolment, FAQ, Instructor,
+    Intake, MediaAsset, NewsPost, SiteProfile, Subscriber, Testimonial,
 )
 
 User = get_user_model()
@@ -313,3 +313,21 @@ def staff_toggle(request, pk):
 @superuser_required
 def audit_trail(request):
     return render(request, 'manage/audit.html', {'items': AdminAuditLog.objects.select_related('actor')[:200]})
+
+
+@superuser_required
+def inbox(request):
+    q = request.GET.get('q', '').strip()
+    items = ContactMessage.objects.all()
+    if q:
+        items = items.filter(Q(name__icontains=q) | Q(email__icontains=q) | Q(message__icontains=q))
+    return render(request, 'manage/inbox.html', {'items': items[:200], 'q': q, 'title': 'Contact enquiries'})
+
+
+@superuser_required
+def subscribers(request):
+    q = request.GET.get('q', '').strip()
+    items = Subscriber.objects.all()
+    if q:
+        items = items.filter(email__icontains=q)
+    return render(request, 'manage/subscribers.html', {'items': items[:300], 'q': q, 'title': 'Newsletter subscribers'})
