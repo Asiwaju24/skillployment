@@ -1,0 +1,22 @@
+{% extends 'manage/base.html' %}{% block title %}Overview{% endblock %}{% block page_heading %}Overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><p class="eyebrow">YOUR CONTROL CENTRE</p><h1>Good to see you, {{ request.user.first_name|default:request.user.username }}.</h1><p class="muted">Manage Skillployment's programmes, people, payments and public website from one place.</p></div><a class="btn-primary" href="{% url 'manage_resource_create' 'courses' %}">＋ Add a course</a></div>
+<div class="stat-grid">
+ <article class="stat-card"><span>Courses</span><strong>{{ course_count }}</strong><small>{{ published_courses }} published</small><i>▤</i></article>
+ <article class="stat-card"><span>Students</span><strong>{{ student_count }}</strong><small>Unique enrolled email addresses</small><i>♧</i></article>
+ <article class="stat-card"><span>Enrolments</span><strong>{{ enrolment_count }}</strong><small>{{ pending_count }} awaiting payment</small><i>☷</i></article>
+ <article class="stat-card"><span>Confirmed receipts</span><strong>₦{{ revenue|floatformat:0 }}</strong><small>{{ paid_count }} paid enrolments</small><i>₦</i></article>
+</div>
+<div class="dashboard-grid">
+ <section class="panel"><div class="panel-head"><div><h2>Recent enrolments</h2><p>Latest student registrations and payment states</p></div><a href="{% url 'manage_enrolments' %}">View all →</a></div>
+ <div class="table-wrap"><table><thead><tr><th>Student</th><th>Programme</th><th>Reference</th><th>Status</th></tr></thead><tbody>{% for e in recent_enrolments %}<tr><td><b>{{ e.name }}</b><small>{{ e.email }}</small></td><td>{{ e.course_name }}</td><td class="mono">{{ e.reference }}</td><td><span class="status {{ e.status }}">{{ e.get_status_display|default:e.status }}</span></td></tr>{% empty %}<tr><td colspan="4" class="empty-cell">No enrolments yet.</td></tr>{% endfor %}</tbody></table></div></section>
+ <section class="panel quick-panel"><div class="panel-head"><div><h2>Quick actions</h2><p>Common administration tasks</p></div></div>
+ <a class="quick-link" href="{% url 'manage_resource_create' 'courses' %}"><b>＋</b><span><strong>Create a course</strong><small>Add a programme to the catalogue</small></span>→</a>
+ <a class="quick-link" href="{% url 'manage_resource_create' 'intakes' %}"><b>◷</b><span><strong>Schedule an intake</strong><small>Set a class start date and seats</small></span>→</a>
+ <a class="quick-link" href="{% url 'manage_site_settings' %}"><b>⚙</b><span><strong>Update company details</strong><small>Edit contact and homepage information</small></span>→</a>
+ <a class="quick-link" href="{% url 'manage_staff_create' %}"><b>♙</b><span><strong>Add an administrator</strong><small>Give a trusted staff member access</small></span>→</a>
+ </section>
+</div>
+<section class="panel activity-panel"><div class="panel-head"><div><h2>Administrative activity</h2><p>Recent changes made in this dashboard</p></div><a href="{% url 'manage_audit' %}">Full activity log →</a></div>
+{% for log in recent_activity %}<div class="activity-row"><span class="activity-dot {{ log.action }}"></span><div><strong>{{ log.actor|default:"Former administrator" }}</strong> {{ log.get_action_display|lower }} <b>{{ log.object_label }}</b><small>{{ log.section }} · {{ log.created_at|date:"j M Y, H:i" }}</small></div></div>{% empty %}<p class="empty-cell">Actions performed from this dashboard will appear here.</p>{% endfor %}</section>
+{% endblock %}
