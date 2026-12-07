@@ -61,3 +61,19 @@ student dashboard that only shows courses with a paid enrolment.
 - The second instalment is recorded (balance shown to the student) but not collected automatically.
 
 Run the tests: `python manage.py test`
+
+## Company website content update
+
+The public pages now use the supplied Skillployment Edtech Consult Ltd profile:
+- Company background, incorporation details, service pillars and audiences.
+- Founder profile and selected professional achievements.
+- Company email, telephone, office address and LinkedIn profile.
+- SVG logo and favicon assets in `static/images/`.
+
+The original sample catalogue data (sample courses, instructors, intake dates, testimonials, FAQs and news posts) is not presented as confirmed company information. If the database was previously populated with the original demo command, run this **once** after deployment to unpublish those exact demo records without deleting enrolments or payment history:
+
+```bash
+python manage.py retire_demo_content
+```
+
+After that, add only confirmed programme details, dates, fees and instructors through Django Admin. Do not run `seed_demo` against production; it is retained for automated tests and local development.

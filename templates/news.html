@@ -1,3 +1,5 @@
-{% extends 'base.html' %}{% block title %}News and events{% endblock %}
-{% block content %}{% include '_head.html' with title='News and events' lead='Updates, tips and stories from the Skillployment community.' %}
-<section class="sec"><div class="w grid">{% for n in news %}{% include '_news.html' %}{% endfor %}</div></section>{% endblock %}
+{% extends 'base.html' %}{% block title %}News and updates{% endblock %}
+{% block content %}
+<section class="corp-page-hero"><div class="w"><span class="eyebrow">NEWS &amp; UPDATES</span><h1>Ideas, insights and company updates.</h1><p>Updates and announcements from Skillployment Edtech Consult Ltd.</p></div></section>
+<section class="sec"><div class="w"><div class="grid">{% for n in news %}{% include '_news.html' %}{% empty %}<div class="catalogue-empty"><span class="eyebrow">UPDATES</span><h2>New updates will be published here.</h2><p>For current information about our programmes, partnerships and services, please contact our team.</p><a class="btn" href="{% url 'contact' %}">Contact Skillployment</a></div>{% endfor %}</div></div></section>
+{% endblock %}

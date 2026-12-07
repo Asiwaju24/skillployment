@@ -1,8 +1,6 @@
-{% extends 'base.html' %}{% block title %}Fees and schedule{% endblock %}
-{% block content %}{% include '_head.html' with title='Fees and schedule' lead='Clear prices. Choose to pay in full or in two parts.' %}
-<section class="sec"><div class="w two"><div class="card calc"><h2 style="font-size:1.5rem">Fee calculator</h2>
- <label>Course<select id="fc">{% for c in courses %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</select></label>
- <label>Class type<select id="fm"><option value="100">Physical class</option><option value="90">Online class (10% off)</option></select></label>
- <label>Payment<select id="fp"><option value="100">Two instalments</option><option value="95">Pay in full (5% off)</option></select></label>
- <div class="tot"><small>Your total</small><b id="ft">₦0</b><small id="fi"></small></div><a class="btn" href="{% url 'enrol' %}" style="justify-content:center">Enrol now</a></div>
-<div><h2 style="font-size:1.5rem">Upcoming classes</h2><div class="tw"><table><thead><tr><th>Course</th><th>Starts</th><th>Time</th><th>Seats</th></tr></thead><tbody>{% for i in intakes %}<tr><td>{{ i.course.name }}</td><td>{{ i.starts_on|date:"j M" }}</td><td>{{ i.schedule }}</td><td class="o">{{ i.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">New classes will be announced soon.</td></tr>{% endfor %}</tbody></table></div></div></div>{{ fee_data|json_script:"fee-data" }}</section>{% endblock %}
+{% extends 'base.html' %}{% block title %}Programme enquiries{% endblock %}
+{% block content %}
+<section class="corp-page-hero"><div class="w"><span class="eyebrow">PROGRAMME ENQUIRIES</span><h1>Let’s plan the right learning engagement.</h1><p>Programme scope, delivery format, schedule and fees are discussed according to the learner or institution’s needs.</p></div></section>
+<section class="sec"><div class="w two"><div class="programme-intro"><span class="eyebrow">INDIVIDUAL &amp; INSTITUTIONAL LEARNING</span><h2>Request current programme information.</h2><p>Skillployment offers youth digital skills acquisition, professional development for educators and corporate teams, and customised capacity-building programmes.</p><p>Send an enquiry and our team can provide current programme details, available delivery options and a quotation.</p><a class="btn" href="{% url 'contact' %}">Request programme details</a></div>
+<div><h2 style="font-size:1.5rem">Areas of engagement</h2><div class="programme-tags"><span>Digital skills</span><span>Instructional design</span><span>E-learning development</span><span>Data literacy</span><span>Digital marketing</span><span>AI tools</span><span>Multimedia production</span><span>LMS training</span><span>Corporate learning</span></div><p class="mu" style="margin-top:1.5rem">Specific course fees, dates, duration and cohort availability are published only when confirmed by Skillployment.</p></div></div></section>
+{% endblock %}
