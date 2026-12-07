@@ -182,7 +182,8 @@ DATABASES = {
         DATABASE_URL,
         conn_max_age=600,
         conn_health_checks=True,
-        ssl_require=True,
+        # SQLite is used by automated tests; enforce TLS only for PostgreSQL URLs.
+        ssl_require=DATABASE_URL.startswith(("postgres://", "postgresql://")),
     )
 }
 
