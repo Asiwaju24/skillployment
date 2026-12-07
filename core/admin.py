@@ -35,7 +35,16 @@ class EnrolmentAdmin(admin.ModelAdmin):
     list_display = ('reference', 'name', 'course_name', 'intake', 'plan', 'amount_due', 'status', 'created')
     list_filter = ('status', 'course', 'plan')
     search_fields = ('reference', 'name', 'email', 'phone')
-    readonly_fields = ('reference', 'paid_at', 'created')
+    readonly_fields = tuple(field.name for field in Enrolment._meta.fields)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 for m in (Category, Instructor, NewsPost, Testimonial, FAQ, ContactMessage, Subscriber):
